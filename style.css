@@ -1,0 +1,256 @@
+:root {
+    --bg-dark: #121212;
+    --bg-panel: #1e1e1e;
+    --bg-red: #cc2929; /* Красный акцент как на фото */
+    --text-main: #ffffff;
+    --text-muted: #a0a0a0;
+    --border-radius: 16px;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Inter', sans-serif;
+    -webkit-tap-highlight-color: transparent;
+}
+
+body {
+    background-color: var(--bg-dark);
+    color: var(--text-main);
+    display: flex;
+    justify-content: center;
+    height: 100vh;
+    overflow: hidden;
+}
+
+.app-container {
+    width: 100%;
+    max-width: 480px; 
+    height: 100%;
+    position: relative;
+    background-color: var(--bg-dark);
+}
+
+/* Экраны (переключение) */
+.screen {
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 100%;
+    padding: 20px;
+    overflow-y: auto;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease, transform 0.3s ease;
+    transform: translateX(20px);
+    background-color: var(--bg-dark);
+}
+
+.screen.active {
+    opacity: 1;
+    pointer-events: auto;
+    transform: translateX(0);
+}
+
+/* Шапка */
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 0;
+}
+
+.header h1 { font-size: 24px; font-weight: 700; }
+.header p { color: var(--text-muted); font-size: 14px; margin-top: 4px; }
+
+.settings-btn, .back-btn {
+    background: rgba(255,255,255,0.1);
+    border: none;
+    color: white;
+    padding: 10px;
+    border-radius: 12px;
+    cursor: pointer;
+}
+.settings-btn svg { width: 20px; height: 20px; }
+
+/* Баннер нового чата */
+.new-chat-banner {
+    background: linear-gradient(135deg, #d32f2f, #b71c1c);
+    border-radius: var(--border-radius);
+    padding: 20px;
+    display: flex;
+    gap: 15px;
+    align-items: center;
+    margin-bottom: 30px;
+    cursor: pointer;
+}
+
+.banner-icon { font-size: 24px; }
+.banner-text h2 { font-size: 18px; margin-bottom: 5px; }
+.banner-text p { font-size: 13px; color: rgba(255,255,255,0.8); }
+
+/* Сетка режимов */
+.section-title {
+    font-size: 12px;
+    color: var(--text-muted);
+    letter-spacing: 1px;
+    margin: 20px 0 10px;
+    font-weight: 600;
+}
+
+.modes-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+}
+
+.mode-card {
+    background: var(--bg-panel);
+    padding: 15px;
+    border-radius: var(--border-radius);
+    cursor: pointer;
+    border: 1px solid rgba(255,255,255,0.05);
+    transition: background 0.2s;
+}
+
+.mode-card:active { background: #2a2a2a; }
+.mode-card h3 { font-size: 15px; margin: 8px 0 4px; }
+.mode-card p { font-size: 12px; color: var(--text-muted); }
+.mode-icon { font-size: 20px; }
+
+/* Список чатов */
+.chat-item {
+    background: var(--bg-panel);
+    padding: 15px;
+    border-radius: var(--border-radius);
+    margin-bottom: 10px;
+    cursor: pointer;
+}
+
+.chat-info {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+    color: var(--text-muted);
+    margin-bottom: 8px;
+}
+
+.chat-item h3 { font-size: 16px; font-weight: 600; margin-bottom: 5px; }
+.chat-item p { font-size: 13px; color: var(--text-muted); }
+
+/* Настройки */
+.settings-card {
+    background: var(--bg-panel);
+    padding: 15px;
+    border-radius: var(--border-radius);
+    margin-bottom: 10px;
+}
+
+.settings-card h2 { font-size: 16px; margin-bottom: 5px; }
+.settings-card p { font-size: 13px; color: var(--text-muted); }
+
+.setting-item {
+    display: flex;
+    gap: 15px;
+    padding: 15px;
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+}
+.setting-item h3 { font-size: 15px; margin-bottom: 4px; }
+.setting-item p { font-size: 12px; color: var(--text-muted); }
+
+.danger-btn {
+    width: 100%;
+    padding: 15px;
+    background: transparent;
+    border: 1px solid var(--bg-red);
+    color: var(--bg-red);
+    border-radius: 12px;
+    margin-top: 15px;
+    font-weight: 600;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+/* Экран чата */
+.chat-messages {
+    height: calc(100% - 160px); /* Чуть увеличил отступ */
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding-bottom: 20px;
+}
+
+.message {
+    padding: 12px 16px;
+    border-radius: 16px;
+    max-width: 85%;
+    font-size: 14px;
+    line-height: 1.5;
+    word-wrap: break-word;
+    white-space: pre-wrap; /* Чтобы сохранялись переносы строк от ИИ */
+}
+
+.message.user {
+    background: var(--bg-red);
+    color: white;
+    align-self: flex-end;
+    border-bottom-right-radius: 4px;
+}
+
+.message.ai {
+    background: var(--bg-panel);
+    color: white;
+    align-self: flex-start;
+    border-bottom-left-radius: 4px;
+    border: 1px solid rgba(255,255,255,0.05);
+}
+
+.message.loading {
+    color: var(--text-muted);
+    font-style: italic;
+}
+
+/* Поле ввода */
+.input-area {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    padding: 15px;
+    background: var(--bg-dark);
+    display: flex;
+    gap: 10px;
+    border-top: 1px solid rgba(255,255,255,0.05);
+    z-index: 10;
+}
+
+.input-area input {
+    flex: 1;
+    padding: 12px 15px;
+    border-radius: 20px;
+    border: 1px solid rgba(255,255,255,0.1);
+    background: var(--bg-panel);
+    color: white;
+    outline: none;
+    font-size: 15px;
+}
+
+.send-btn {
+    background: var(--bg-red);
+    color: white;
+    border: none;
+    border-radius: 50%;
+    width: 45px;
+    height: 45px;
+    font-size: 18px;
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: background 0.2s;
+    flex-shrink: 0; /* Чтобы кнопка не сжималась */
+}
+
+.send-btn:active {
+    background: #a31f1f;
+}

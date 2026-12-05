@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Fuka AI</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="app-container">
+        
+        <!-- ЭКРАН 1: ГЛАВНЫЙ -->
+        <div id="main-screen" class="screen active">
+            <header class="header">
+                <div class="header-title">
+                    <h1>Fuka</h1>
+                    <p>Спросите о чём угодно</p>
+                </div>
+                <button class="settings-btn" onclick="toggleSettings()">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6Z"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z"/></svg>
+                </button>
+            </header>
+
+            <div class="new-chat-banner" onclick="openChat()"> <!-- Добавил открытие чата при клике на баннер -->
+                <div class="banner-icon">✨</div>
+                <div class="banner-text">
+                    <h2>Спросите Fuka о чём угодно</h2>
+                    <p>Поиск, рассуждения, инструкции и код.</p>
+                </div>
+            </div>
+
+            <div class="section-title">КАК ОТВЕЧАТЬ</div>
+            <div class="modes-grid">
+                <div class="mode-card" onclick="setMode('fast')">
+                    <span class="mode-icon">⚡</span>
+                    <h3>Быстрый</h3>
+                    <p>Короткий прямой ответ</p>
+                </div>
+                <div class="mode-card" onclick="setMode('think')">
+                    <span class="mode-icon">🧠</span>
+                    <h3>Размышление</h3>
+                    <p>Сначала обдумывает</p>
+                </div>
+                <div class="mode-card" onclick="setMode('search')">
+                    <span class="mode-icon">🌐</span>
+                    <h3>Поиск</h3>
+                    <p>Ищет в интернете</p>
+                </div>
+                <div class="mode-card" onclick="setMode('code')">
+                    <span class="mode-icon">&lt;/&gt;</span>
+                    <h3>Код</h3>
+                    <p>Рабочий код</p>
+                </div>
+            </div>
+
+            <div class="section-title">ВАШИ ЧАТЫ</div>
+            <div class="chat-list">
+                <div class="chat-item" onclick="openChat()"> <!-- Добавил onclick -->
+                    <div class="chat-info">
+                        <span class="chat-time">25 мин назад</span>
+                        <span class="chat-tag">Код 0 сообщений</span>
+                    </div>
+                    <h3>New chat</h3>
+                    <p>Вопросов пока нет.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- ЭКРАН 2: НАСТРОЙКИ -->
+        <div id="settings-screen" class="screen">
+            <header class="header">
+                <button class="back-btn" onclick="toggleSettings()">←</button>
+                <h1>Настройки</h1>
+            </header>
+            
+            <div class="settings-content">
+                <div class="settings-card">
+                    <h2>🔑 Ответы</h2>
+                    <p>Ассистент включён и готов отвечать.</p>
+                </div>
+
+                <div class="section-title">ЧТО ДЕЛАЕТ КАЖДЫЙ РЕЖИМ</div>
+                <div class="settings-list">
+                    <div class="setting-item">
+                        <span class="mode-icon">⚡</span>
+                        <div>
+                            <h3>Быстрый</h3>
+                            <p>Короткий прямой ответ на повседневный вопрос.</p>
+                        </div>
+                    </div>
+                    <div class="setting-item">
+                        <span class="mode-icon">🧠</span>
+                        <div>
+                            <h3>Размышление</h3>
+                            <p>Сначала продумывает задачу, потом отвечает.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="section-title">ВАШИ ДАННЫЕ</div>
+                <div class="settings-card">
+                    <h2>🛡️ Остаются на этом телефоне</h2>
+                    <p>2 чата · 0 сообщений, хранятся только здесь.</p>
+                    <button class="danger-btn">🗑️ Удалить все чаты</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- ЭКРАН 3: ЧАТ (ТЕПЕРЬ ОН ВНИЗУ) -->
+        <div id="chat-screen" class="screen">
+            <header class="header">
+                <button class="back-btn" onclick="closeChat()">←</button>
+                <h1>Fuka Chat</h1>
+            </header>
+            
+            <div id="chat-messages" class="chat-messages">
+                <!-- Сюда будут добавляться сообщения -->
+            </div>
+
+            <div class="input-area">
+                <input type="text" id="message-input" placeholder="Спросите о чём угодно..." onkeypress="if(event.key === 'Enter') sendMessage()">
+                <button onclick="sendMessage()" class="send-btn">➤</button>
+            </div>
+        </div>
+
+    </div> <!-- Конец app-container -->
+
+    <script src="script.js"></script>
+</body>
+</html>
