@@ -22,7 +22,7 @@
                 </button>
             </header>
 
-            <div class="new-chat-banner" onclick="openChat()"> <!-- Добавил открытие чата при клике на баннер -->
+            <div class="new-chat-banner" onclick="openChat()">
                 <div class="banner-icon">✨</div>
                 <div class="banner-text">
                     <h2>Спросите Fuka о чём угодно</h2>
@@ -56,7 +56,7 @@
 
             <div class="section-title">ВАШИ ЧАТЫ</div>
             <div class="chat-list">
-                <div class="chat-item" onclick="openChat()"> <!-- Добавил onclick -->
+                <div class="chat-item" onclick="openChat()">
                     <div class="chat-info">
                         <span class="chat-time">25 мин назад</span>
                         <span class="chat-tag">Код 0 сообщений</span>
@@ -80,6 +80,15 @@
                     <p>Ассистент включён и готов отвечать.</p>
                 </div>
 
+                <!-- БЛОК С API КЛЮЧОМ -->
+                <div class="settings-card">
+                    <h2>⚙️ API Ключ</h2>
+                    <p style="margin-bottom: 10px;">Вставьте ключ от DeepSeek</p>
+                    <input type="password" id="api-key-input" placeholder="sk-..." style="width: 100%; padding: 12px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.1); background: #121212; color: white; margin-bottom: 10px;">
+                    <button onclick="saveApiKey()" class="save-btn">Сохранить ключ</button>
+                    <p id="key-status" style="color: #4caf50; font-size: 12px; margin-top: 5px; display: none;">Ключ сохранен!</p>
+                </div>
+
                 <div class="section-title">ЧТО ДЕЛАЕТ КАЖДЫЙ РЕЖИМ</div>
                 <div class="settings-list">
                     <div class="setting-item">
@@ -101,13 +110,13 @@
                 <div class="section-title">ВАШИ ДАННЫЕ</div>
                 <div class="settings-card">
                     <h2>🛡️ Остаются на этом телефоне</h2>
-                    <p>2 чата · 0 сообщений, хранятся только здесь.</p>
+                    <p>История хранится только здесь.</p>
                     <button class="danger-btn">🗑️ Удалить все чаты</button>
                 </div>
             </div>
         </div>
 
-        <!-- ЭКРАН 3: ЧАТ (ТЕПЕРЬ ОН ВНИЗУ) -->
+        <!-- ЭКРАН 3: ЧАТ -->
         <div id="chat-screen" class="screen">
             <header class="header">
                 <button class="back-btn" onclick="closeChat()">←</button>
@@ -115,7 +124,7 @@
             </header>
             
             <div id="chat-messages" class="chat-messages">
-                <!-- Сюда будут добавляться сообщения -->
+                <!-- Сообщения -->
             </div>
 
             <div class="input-area">
@@ -124,7 +133,7 @@
             </div>
         </div>
 
-    </div> <!-- Конец app-container -->
+    </div>
 
     <script src="script.js"></script>
 </body>
